@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astra Academy — IT va Tillar O'quv Markazi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle animations and scrollbar */
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1 0%, #3b82f6 50%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .blob-bg {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.4;
+        }
+        .accordion-content {
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 300px;
+            opacity: 1;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 font-sans antialiased overflow-x-hidden">
+
+    <!-- Background Decorative Blobs -->
+    <div class="blob-bg bg-indigo-500 w-96 h-96 rounded-full top-0 left-0 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+    <div class="blob-bg bg-violet-500 w-96 h-96 rounded-full top-1/3 right-0 translate-x-1/3 pointer-events-none"></div>
+
+    <!-- 1. HEADER / NAVBAR -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight">Astra <span class="text-indigo-600 dark:text-indigo-400">Academy</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#home" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Bosh sahifa</a>
+                    <a href="#courses" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Kurslar</a>
+                    <a href="#benefits" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Afzalliklar</a>
+                    <a href="#testimonials" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Natijalar</a>
+                    <a href="#mentors" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Mentorlar</a>
+                    <a href="#faq" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">FAQ</a>
+                    <a href="#contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Bog'lanish</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-3">
+                    <!-- Dark/Light Toggle -->
+                    <button id="theme-toggle" aria-label="Mavzuni o'zgartirish" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+                    </button>
+
+                    <!-- CTA Button (Desktop) -->
+                    <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5">
+                        Bepul konsultatsiya
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" aria-label="Menyu" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-3 pb-5 space-y-2 shadow-xl">
+            <a href="#home" class="block px-4 py-2.5 rounded-lg text-base font-medium hover:bg-indigo-50 dark:hover:bg-slate-800">Bosh sahifa</a>
+            <a href="#courses" class="block px-4 py-2.5 rounded-lg text-base font-medium hover:bg-indigo-50 dark:hover:bg-slate-800">Kurslar</a>
+            <a href="#benefits" class="block px-4 py-2.5 rounded-lg text-base font-medium hover:bg-indigo-50 dark:hover:bg-slate-800">Afzalliklar</a>
+            <a href="#testimonials" class="block px-4 py-2.5 rounded-lg text-base font-medium hover:bg-indigo-50 dark:hover:bg-slate-800">Natijalar</a>
+            <a href="#mentors" class="block px-4 py-2.5 rounded-lg text-base font-medium hover:bg-indigo-50 dark:hover:bg-slate-800">Mentorlar</a>
+            <a href="#faq" class="block px-4 py-2.5 rounded-lg text-base font-medium hover:bg-indigo-50 dark:hover:bg-slate-800">FAQ</a>
+            <a href="#contact" class="block px-4 py-2.5 rounded-lg text-base font-medium hover:bg-indigo-50 dark:hover:bg-slate-800">Bog'lanish</a>
+            <a href="#contact" class="block text-center mt-3 px-5 py-3 rounded-xl text-sm font-semibold text-white bg-indigo-600">Bepul konsultatsiya</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. HERO SECTION -->
+        <section id="home" class="relative pt-16 pb-20 lg:pt-24 lg:pb-28 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    <!-- Hero Text -->
+                    <div class="lg:col-span-7 text-center lg:text-left space-y-7">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+                            2027-yil qabuli ochiq! 1-dars mutlaqo bepul
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                            Kelajak kasblarini <br class="hidden sm:block">
+                            <span class="gradient-text">Astra Academy</span> bilan o'rganing
+                        </h1>
+                        <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Zamonaviy dasturlash, sun'iy intellekt, dizayn va xorijiy tillarni amaliy loyihalar hamda tajribali mentorlar yordamida noldan boshlab professional darajagacha egallang.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#courses" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-xl shadow-indigo-500/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                                Kurslarni ko'rish
+                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 font-semibold transition-all flex items-center justify-center gap-2">
+                                Ro'yxatdan o'tish
+                            </a>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-8 border-t border-slate-200 dark:border-slate-800 max-w-xl mx-auto lg:mx-0">
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">3,500+</div>
+                                <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Bitiruvchilar</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">86%</div>
+                                <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Ishga kirganlar</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">12+</div>
+                                <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Amaliy kurslar</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Visual Card -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 bg-slate-900 aspect-[4/3] sm:aspect-square lg:aspect-[4/4.2]">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" 
+                                 onerror="this.src='https://placehold.co/800x800/312e81/ffffff?text=Astra+Academy'" 
+                                 alt="Astra Academy o'quv jarayoni" class="w-full h-full object-cover opacity-90">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
+                            <!-- Floating Badge -->
+                            <div class="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="award" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-sm sm:text-base">Kafolatlangan amaliyot</div>
+                                    <div class="text-xs text-slate-200">Har bir o'quvchi 3+ real portfolio loyiha bilan bitiradi</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. COURSES SECTION -->
+        <section id="courses" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm uppercase tracking-wider">Yo'nalishlarimiz</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Mashhur kurslar</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-3">O'zingizga qulay yo'nalishni tanlang va zamonaviy kasb egasi bo'ling.</p>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div id="course-filters" class="flex flex-wrap justify-center gap-2.5 mb-12">
+                    <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-md shadow-indigo-500/20 transition-all">Barchasi</button>
+                    <button data-filter="dasturlash" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-slate-700 transition-all">Dasturlash</button>
+                    <button data-filter="dizayn" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-slate-700 transition-all">Dizayn</button>
+                    <button data-filter="ai" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-slate-700 transition-all">AI / Data Science</button>
+                    <button data-filter="til" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-slate-700 transition-all">Ingliz tili</button>
+                </div>
+
+                <!-- Courses Grid (Populated via JS) -->
+                <div id="courses-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Dynamic cards go here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. BENEFITS SECTION (Nega aynan biz?) -->
+        <section id="benefits" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm uppercase tracking-wider">Afzalliklar</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Nega aynan Astra Academy?</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-3">Biz shunchaki nazariya bermaymiz — bozorda talabgir ko'nikmalarni shakllantiramiz.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all hover:-translate-y-1 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-5">
+                            <i data-lucide="code-2" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">80% Amaliyot</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Har bir dars real loyihalar va amaliy topshiriqlar ustida ishlash bilan o'tadi.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all hover:-translate-y-1 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-violet-100 dark:bg-violet-950 text-violet-600 dark:text-violet-400 flex items-center justify-center mb-5">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Tajribali mentorlar</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Senior darajadagi amaliyotchi mutaxassislar doimiy qo'llab-quvvatlashadi.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all hover:-translate-y-1 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-5">
+                            <i data-lucide="briefcase" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Karyera markazi</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Rezyume tayyorlash, mock-intervyu va hamkor kompaniyalarga tavsiya etish.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all hover:-translate-y-1 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5">
+                            <i data-lucide="laptop" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">Zamonaviy xonalar</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Kovorking zona, yuqori tezlikdagi Wi-Fi va barcha qulayliklarga ega shinam muhit.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. TESTIMONIALS SECTION -->
+        <section id="testimonials" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm uppercase tracking-wider">Natijalar</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">O'quvchilarimiz fikrlari</h2>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="p-7 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                        <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-6">"Frontend kursini tamomlaganimdan 2 hafta o'tib, mahalliy IT kompaniyaga junior dasturchi bo'lib ishga kirdim. Mentorlar juda sabrli va tushunarli dars o'tishadi."</p>
+                        <div class="flex items-center gap-3.5">
+                            <img src="https://placehold.co/100x100/4f46e5/ffffff?text=SA" alt="Sardor Alimov" class="w-11 h-11 rounded-full object-cover">
+                            <div>
+                                <div class="font-bold text-sm">Sardor Alimov</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">Frontend dasturchi • Epam</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-7 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                        <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-6">"IELTS kursiga qatnashib, 4 oyda 5.5 dan 7.5 ballga ko'tarildim. Speaking klublar va shaxsiy yondashuv menga katta yordam berdi. Barchaga tavsiya qilaman!"</p>
+                        <div class="flex items-center gap-3.5">
+                            <img src="https://placehold.co/100x100/8b5cf6/ffffff?text=MK" alt="Madina Karimova" class="w-11 h-11 rounded-full object-cover">
+                            <div>
+                                <div class="font-bold text-sm">Madina Karimova</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">IELTS 7.5 sohibasi</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-7 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                        <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-6">"UI/UX dizayn kursida real buyurtmalar ustida ishladik. Hozirda frilans platformalarda xorijiy mijozlar bilan barqaror daromad topmoqdaman."</p>
+                        <div class="flex items-center gap-3.5">
+                            <img src="https://placehold.co/100x100/2563eb/ffffff?text=JB" alt="Jasur Bahodirov" class="w-11 h-11 rounded-full object-cover">
+                            <div>
+                                <div class="font-bold text-sm">Jasur Bahodirov</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">UI/UX Dizayner • Upwork</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. MENTORS SECTION -->
+        <section id="mentors" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm uppercase tracking-wider">Jamoamiz</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Tajribali mentorlar</h2>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden text-center p-6 hover:shadow-xl transition-all">
+                        <img src="https://placehold.co/240x240/312e81/ffffff?text=A.T." alt="Azizbek Toshmatov" class="w-28 h-28 rounded-2xl mx-auto object-cover mb-4 group-hover:scale-105 transition-transform">
+                        <h3 class="font-bold text-lg">Azizbek Toshmatov</h3>
+                        <p class="text-indigo-600 dark:text-indigo-400 text-sm font-medium mt-0.5">Senior Full-Stack Mentor</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">7+ yil tajriba • React, Node.js, Python</p>
+                    </div>
+                    <div class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden text-center p-6 hover:shadow-xl transition-all">
+                        <img src="https://placehold.co/240x240/4f46e5/ffffff?text=N.R." alt="Nilufar Rahimova" class="w-28 h-28 rounded-2xl mx-auto object-cover mb-4 group-hover:scale-105 transition-transform">
+                        <h3 class="font-bold text-lg">Nilufar Rahimova</h3>
+                        <p class="text-indigo-600 dark:text-indigo-400 text-sm font-medium mt-0.5">Lead UI/UX Designer</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">5+ yil tajriba • Figma, Design Systems</p>
+                    </div>
+                    <div class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden text-center p-6 hover:shadow-xl transition-all">
+                        <img src="https://placehold.co/240x240/6366f1/ffffff?text=D.S." alt="Dilshod Sobirov" class="w-28 h-28 rounded-2xl mx-auto object-cover mb-4 group-hover:scale-105 transition-transform">
+                        <h3 class="font-bold text-lg">Dilshod Sobirov</h3>
+                        <p class="text-indigo-600 dark:text-indigo-400 text-sm font-medium mt-0.5">AI & Data Science Expert</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">6+ yil tajriba • ML, Python, LLMs</p>
+                    </div>
+                    <div class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden text-center p-6 hover:shadow-xl transition-all">
+                        <img src="https://placehold.co/240x240/7c3aed/ffffff?text=K.N." alt="Kamola Nurmatova" class="w-28 h-28 rounded-2xl mx-auto object-cover mb-4 group-hover:scale-105 transition-transform">
+                        <h3 class="font-bold text-lg">Kamola Nurmatova</h3>
+                        <p class="text-indigo-600 dark:text-indigo-400 text-sm font-medium mt-0.5">IELTS 8.5 Instructor</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">8+ yil tajriba • CELTA sertifikati</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. FAQ SECTION (Accordion) -->
+        <section id="faq" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm uppercase tracking-wider">Savollar</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Ko'p beriladigan savollar</h2>
+                </div>
+                <div class="space-y-4">
+                    <div class="accordion-item active rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+                        <button class="accordion-trigger w-full flex justify-between items-center p-5 text-left font-semibold">
+                            <span>Kurslarga yozilish uchun boshlang'ich bilim kerakmi?</span>
+                            <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-indigo-600 transition-transform duration-300 shrink-0 ml-4"></i>
+                        </button>
+                        <div class="accordion-content px-5 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Yo'q, barcha kurslarimiz mutlaqo noldan boshlanadi. Sizdan faqat kompyuterda oddiy ishlash ko'nikmasi va o'rganishga bo'lgan kuchli ishtiyoq talab etiladi.
+                        </div>
+                    </div>
+                    <div class="accordion-item rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+                        <button class="accordion-trigger w-full flex justify-between items-center p-5 text-left font-semibold">
+                            <span>Darslar qanday formatda va haftada necha marta bo'ladi?</span>
+                            <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-indigo-600 transition-transform duration-300 shrink-0 ml-4"></i>
+                        </button>
+                        <div class="accordion-content px-5 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Darslar oflayn (markazimizda) hamda jonli onlayn formatda olib boriladi. Haftada 3 kun 2 soatdan nazariy va amaliy mashg'ulotlar bo'lib o'tadi.
+                        </div>
+                    </div>
+                    <div class="accordion-item rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+                        <button class="accordion-trigger w-full flex justify-between items-center p-5 text-left font-semibold">
+                            <span>Kurs yakunida sertifikat va ish topishda yordam beriladimi?</span>
+                            <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-indigo-600 transition-transform duration-300 shrink-0 ml-4"></i>
+                        </button>
+                        <div class="accordion-content px-5 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Albatta! Kursni muvaffaqiyatli bitirgan o'quvchilarga maxsus sertifikat beriladi. Karyera markazimiz esa rezyume tuzish va hamkor IT kompaniyalarga ishga joylashishda ko'maklashadi.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. CONTACT / REGISTRATION FORM -->
+        <section id="contact" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-700 p-8 sm:p-12 lg:p-16 text-white shadow-2xl grid lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-6 space-y-5">
+                        <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">Bepul konsultatsiya va sinov darsiga yoziling!</h2>
+                        <p class="text-indigo-100 text-lg leading-relaxed">Ma'lumotlaringizni qoldiring, mutaxassislarimiz 15 daqiqa ichida siz bilan bog'lanib, yo'nalish tanlashda yordam berishadi.</p>
+                        <div class="space-y-3 pt-2 text-sm text-indigo-100">
+                            <div class="flex items-center gap-3"><i data-lucide="map-pin" class="w-5 h-5"></i> Toshkent sh., Chilonzor tumani, Bunyodkor ko'chasi, 15</div>
+                            <div class="flex items-center gap-3"><i data-lucide="phone" class="w-5 h-5"></i> +998 (71) 200-45-67</div>
+                            <div class="flex items-center gap-3"><i data-lucide="clock" class="w-5 h-5"></i> Har kuni: 09:00 — 21:00</div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6">
+                        <form id="contact-form" class="bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-2xl p-6 sm:p-8 shadow-xl space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-1.5">Ism va familiyangiz</label>
+                                <input type="text" id="contact-name" required placeholder="Masalan: Jasur Alimov" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1.5">Telefon raqamingiz</label>
+                                <input type="tel" id="contact-phone" required placeholder="+998 90 123 45 67" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1.5">Qiziqtirgan yo'nalish</label>
+                                <select id="contact-course" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="Frontend Dasturlash">Frontend Dasturlash</option>
+                                    <option value="Backend (Python/Django)">Backend (Python/Django)</option>
+                                    <option value="UI/UX Dizayn">UI/UX Dizayn</option>
+                                    <option value="AI & Data Science">AI & Data Science</option>
+                                    <option value="Ingliz tili / IELTS">Ingliz tili / IELTS</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-lg shadow-indigo-500/25 transition-all">
+                                Yuborish
+                            </button>
+                            <div id="form-success" class="hidden p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-sm text-center font-medium">
+                                Arizangiz muvaffaqiyatli qabul qilindi! Tez orada bog'lanamiz.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2.5 text-white">
+                <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </div>
+                <span class="font-bold text-lg">Astra Academy</span>
+            </div>
+            <div class="text-sm text-center sm:text-left">
+                © 2026 Astra Academy. Barcha huquqlar himoyalangan.
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#" aria-label="Telegram" class="p-2 rounded-lg bg-slate-800 hover:bg-indigo-600 hover:text-white transition-colors"><i data-lucide="send" class="w-4 h-4"></i></a>
+                <a href="#" aria-label="Instagram" class="p-2 rounded-lg bg-slate-800 hover:bg-indigo-600 hover:text-white transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                <a href="#" aria-label="YouTube" class="p-2 rounded-lg bg-slate-800 hover:bg-indigo-600 hover:text-white transition-colors"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- COURSE ENROLLMENT MODAL -->
+    <div id="course-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative animate-in fade-in zoom-in duration-200">
+            <button id="close-modal" aria-label="Yopish" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="modal-course-badge" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 mb-3"></div>
+            <h3 id="modal-course-title" class="text-2xl font-extrabold mb-2"></h3>
+            <p id="modal-course-desc" class="text-sm text-slate-600 dark:text-slate-400 mb-5"></p>
+            <form id="modal-form" class="space-y-4">
+                <input type="text" required placeholder="Ismingiz" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <input type="tel" required placeholder="+998 90 123 45 67" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-lg shadow-indigo-500/25 transition-all">
+                    Kursga yozilish
+                </button>
+                <div id="modal-success" class="hidden p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-sm text-center font-medium">
+                    Muvaffaqiyatli yozildingiz! Menejerimiz tez orada bog'lanadi.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // 1. Dark / Light Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const htmlEl = document.documentElement;
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlEl.classList.add('dark');
+        }
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // 2. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 3. Courses Data & Filtering Logic
+        const courses = [
+            {
+                id: 1,
+                category: 'dasturlash',
+                badge: 'Dasturlash',
+                title: 'Frontend React.js',
+                duration: '6 oy',
+                level: 'Boshlang\'ich',
+                price: '1 200 000 so\'m / oy',
+                desc: 'HTML, CSS, Tailwind, JavaScript va React yordamida zamonaviy veb-ilovalarni yaratish.'
+            },
+            {
+                id: 2,
+                category: 'dasturlash',
+                badge: 'Dasturlash',
+                title: 'Backend Python & Django',
+                duration: '7 oy',
+                level: 'Boshlang\'ich',
+                price: '1 300 000 so\'m / oy',
+                desc: 'Server tomonlama dasturlash, ma\'lumotlar bazasi, REST API va Telegram botlar yaratish.'
+            },
+            {
+                id: 3,
+                category: 'dizayn',
+                badge: 'Dizayn',
+                title: 'UI/UX Dizayn (Figma)',
+                duration: '4 oy',
+                level: 'Noldan',
+                price: '1 000 000 so\'m / oy',
+                desc: 'Mobil ilova va veb-saytlar uchun foydalanuvchiga qulay, zamonaviy interfeyslar dizayni.'
+            },
+            {
+                id: 4,
+                category: 'ai',
+                badge: 'AI / Data Science',
+                title: 'Sun\'iy Intellekt & ML',
+                duration: '6 oy',
+                level: 'O\'rta',
+                price: '1 500 000 so\'m / oy',
+                desc: 'Python, Machine Learning, neyron tarmoqlar va zamonaviy AI agentlar bilan ishlash.'
+            },
+            {
+                id: 5,
+                category: 'til',
+                badge: 'Ingliz tili',
+                title: 'IELTS Intensive',
+                duration: '4 oy',
+                level: 'B1+',
+                price: '800 000 so\'m / oy',
+                desc: 'Reading, Writing, Listening va Speaking ko\'nikmalarini 7.0+ darajaga olib chiqish.'
+            },
+            {
+                id: 6,
+                category: 'til',
+                badge: 'Ingliz tili',
+                title: 'IT uchun Ingliz tili',
+                duration: '3 oy',
+                level: 'A2+',
+                price: '750 000 so\'m / oy',
+                desc: 'Dasturchilar va IT mutaxassislari uchun texnik atamalar hamda suhbat amaliyoti.'
+            }
+        ];
+
+        const coursesGrid = document.getElementById('courses-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderCourses(filter = 'all') {
+            const filtered = filter === 'all' ? courses : courses.filter(c => c.category === filter);
+            coursesGrid.innerHTML = filtered.map(c => `
+                <div class="group flex flex-col justify-between p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-xl transition-all hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">${c.badge}</span>
+                            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${c.level}</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${c.title}</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">${c.desc}</p>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between text-sm py-3 border-t border-slate-200 dark:border-slate-800 mb-4">
+                            <span class="flex items-center gap-1.5 text-slate-600 dark:text-slate-400"><i data-lucide="clock" class="w-4 h-4"></i> ${c.duration}</span>
+                            <span class="font-bold text-slate-900 dark:text-white">${c.price}</span>
+                        </div>
+                        <button onclick="openModal(${c.id})" class="w-full py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-indigo-600 hover:border-indigo-600 hover:text-white font-semibold text-sm transition-all">
+                            Batafsil / Yozilish
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        renderCourses();
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-500/20');
+                    b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                });
+                btn.classList.add('active', 'bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-500/20');
+                btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                renderCourses(btn.dataset.filter);
+            });
+        });
+
+        // 4. Modal Logic
+        const modal = document.getElementById('course-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const modalForm = document.getElementById('modal-form');
+        const modalSuccess = document.getElementById('modal-success');
+
+        window.openModal = function(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            if (!course) return;
+            document.getElementById('modal-course-badge').textContent = course.badge + ' • ' + course.duration;
+            document.getElementById('modal-course-title').textContent = course.title;
+            document.getElementById('modal-course-desc').textContent = course.desc + ' Narxi: ' + course.price + '.';
+            modalSuccess.classList.add('hidden');
+            modalForm.reset();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        closeModalBtn.addEventListener('click', () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        });
+        modalForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            modalSuccess.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 2200);
+        });
+
+        // 5. FAQ Accordion Logic
+        document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const item = trigger.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+
+        // 6. Contact Form Submission
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formSuccess.classList.remove('hidden');
+            contactForm.reset();
+            setTimeout(() => formSuccess.classList.add('hidden'), 5000);
+        });
+    </script>
+</body>
+</html>
